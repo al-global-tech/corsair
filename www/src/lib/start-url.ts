@@ -4,7 +4,11 @@ import { APP_URL, lugHandleProblem, normalizePluginIds } from './site-links';
 const APP_RE = /^[a-z0-9]{1,40}$/;
 const SKILL_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Hub reads this many too.
-const MAX_APPS = 8;
+export const MAX_APPS = 8;
+
+/** Sign in on Hub, then set up these apps. */
+export const setupHref = (apps: readonly string[]) =>
+	startUrl(new URLSearchParams({ apps: apps.join(',') }).toString());
 
 /**
  * Hub's sign-in with what a /start link carries: `apps` (or `plugins`), `skill`, `handle` and
